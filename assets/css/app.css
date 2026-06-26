@@ -500,13 +500,6 @@ p{ color:var(--text-600); }
   .hero .eyebrow{ display:none; }
   /* tighten the mobile first-look so the doctor sits closer and reads larger */
   .hero{ padding-block: clamp(32px,7vw,56px) clamp(44px,7vw,80px); }
-  /* Don't drive height from aspect-ratio on mobile — the percentage-height
-     chain (.doctor height:100% → img max-height:100%) can collapse to zero on
-     some mobile browsers, hiding the photo. Size from the image's own aspect. */
-  .hero-visual{ max-width:340px; aspect-ratio:auto; }
-  .hero-visual .doctor{ height:auto; display:block; }
-  .hero-visual .doctor img{ width:100%; height:auto; max-height:none; display:block; }
-  .hero-visual .blob{ inset:8% 0 0 4%; }
   .hero-copy .lede{ margin-bottom:0; margin-inline:auto; }
   .hero-trust{ margin-bottom:1.4rem; }
 }
@@ -578,6 +571,18 @@ p{ color:var(--text-600); }
   position:relative; z-index:2;
   max-height:100%; width:auto; object-fit:contain;
   filter:drop-shadow(0 30px 50px rgba(11,18,32,.25));
+}
+/* Mobile hero-visual sizing — MUST come after the base rules above so it wins
+   on equal specificity. Don't drive height from aspect-ratio (older in-app
+   browsers, e.g. WhatsApp's, don't support it and the percentage-height chain
+   .doctor{height:100%} → img{max-height:100%} then collapses the photo to zero,
+   which also leaves the decorative grid-dot floating over the hero text). Size
+   from the image's own intrinsic aspect instead. */
+@media (max-width:991px){
+  .hero-visual{ max-width:340px; aspect-ratio:auto; }
+  .hero-visual .doctor{ height:auto; display:block; }
+  .hero-visual .doctor img{ width:100%; height:auto; max-height:none; display:block; }
+  .hero-visual .blob{ inset:8% 0 0 4%; }
 }
 
 .float-card{
